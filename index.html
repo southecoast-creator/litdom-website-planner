@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B0F">
+  <meta name="description" content="Plan your first website with the Litdom Website Planning Worksheet. Turn your ideas into a clear website project brief.">
+  <title>Website Planning Worksheet | Litdom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script defer src="pdf-generator.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to planning worksheet</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Litdom home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>LITDOM</strong><small>LITERATURE KINGDOM</small></span>
+    </a>
+    <div class="header-note"><span class="status-dot"></span> Your ideas are saved on this device</div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <section class="intro" id="top">
+      <p class="eyebrow">THE WEBSITE PLANNING WORKSHEET</p>
+      <h1>Build your website plan <em>before</em> you build your website.</h1>
+      <p class="intro-copy">A thoughtful website starts with thoughtful decisions. Work through five guided stages, organise your ideas and leave with a project brief you can actually use.</p>
+      <div class="intro-meta"><span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5v4.8l3 1.8"/></svg> About 15–25 minutes</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h12v13H4zM7 7h6M7 10h6M7 13h4"/></svg> 5 planning stages</span><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.8c0 3.4-2.2 5.9-6 7.7-3.8-1.8-6-4.3-6-7.7V5z"/><path d="m7.3 9.8 1.8 1.8 3.8-4"/></svg> No account required</span></div>
+    </section>
+
+    <section class="planner-card" aria-label="Website planning questionnaire">
+      <div class="planner-topline">
+        <div><span class="kicker">YOUR PLANNING SESSION</span><p id="step-count" class="step-count">STEP 1 OF 5</p></div>
+        <button type="button" class="text-button" id="start-over">Start over</button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Planning progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="progress-track"><span id="progress-fill"></span></div>
+      <nav class="step-nav" aria-label="Planning stages" id="step-nav">
+        <button type="button" class="step-tab active" data-step="0"><span>01</span><b>Foundation</b></button>
+        <button type="button" class="step-tab" data-step="1"><span>02</span><b>Audience</b></button>
+        <button type="button" class="step-tab" data-step="2"><span>03</span><b>Objectives</b></button>
+        <button type="button" class="step-tab" data-step="3"><span>04</span><b>Structure</b></button>
+        <button type="button" class="step-tab" data-step="4"><span>05</span><b>Design & tech</b></button>
+      </nav>
+
+      <div id="form-alert" class="form-alert" role="alert" hidden></div>
+      <form id="planner-form" novalidate>
+        <div id="step-content" class="step-content" aria-live="polite"></div>
+        <div class="form-footer">
+          <button type="button" class="button button-quiet" id="previous-button" disabled>← Previous</button>
+          <span class="save-note" id="save-note" aria-live="polite">Saved automatically</span>
+          <button type="button" class="button button-primary" id="next-button">Continue <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="privacy-note"><span class="privacy-icon" aria-hidden="true">✳</span><p><strong>Your work stays yours.</strong> Your answers are stored in this browser on this device. They are not sent to Litdom. Download your brief before clearing your browser data or switching devices.</p></section>
+
+    <section class="final-panel" id="final-panel" hidden>
+      <div class="final-heading"><p class="eyebrow">YOUR PLAN IS TAKING SHAPE</p><h2>Your website project brief.</h2><p>Review your answers, make any final changes, then create a clean PDF to guide your website project.</p></div>
+      <div id="review-content" class="review-content"></div>
+      <div class="export-card">
+        <div><span class="kicker">YOUR NEXT STEP</span><h3>Take your plan with you.</h3><p>Generate a printable PDF, or optionally send a copy to your email address.</p></div>
+        <button type="button" class="button button-primary" id="download-pdf">Download project brief <span aria-hidden="true">↓</span></button>
+      </div>
+      <section class="email-card" aria-labelledby="email-title">
+        <div><p class="kicker">OPTIONAL</p><h3 id="email-title">Email me my project brief</h3><p>Your email is used only to deliver this PDF. You can download it without entering an email address.</p></div>
+        <form id="email-form" class="email-form">
+          <label for="email-address">Email address</label>
+          <div class="email-controls"><input type="email" id="email-address" name="email" autocomplete="email" placeholder="you@example.com" required><button type="submit" class="button button-secondary" id="send-email">Send PDF</button></div>
+          <p id="email-status" class="email-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <div class="final-actions"><button type="button" class="button button-quiet" id="back-to-edit">← Back to worksheet</button><button type="button" class="text-button" id="download-again">Download PDF again</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© <span id="year"></span> Litdom · Literature Kingdom</span><span>Plan with intention. Build with clarity.</span></footer>
+  <noscript><div class="noscript">This worksheet needs JavaScript enabled to save answers and generate your project brief.</div></noscript>
+</body>
+</html>
